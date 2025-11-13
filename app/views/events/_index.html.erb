@@ -1,0 +1,12 @@
+<div id="preferences_details" class="dashboard_right_item calendar_page">
+  <span class="calendar_head">Select times that work for you by clicking and dragging over the calendar.</span>
+  <div id="calendar"></div>
+  <div>
+  	<%= form_for :event_params, url: events_path, html: {id: "event_form"}, remote: true  do |f| %>
+	    <%= f.hidden_field :start_time %>
+	    <%= f.hidden_field :end_time %>
+	    <%= f.submit "Next", class: "event_submit_btn"%>
+  	<% end %>
+  </div>
+</div>
+<%= render 'events/event_js'%>

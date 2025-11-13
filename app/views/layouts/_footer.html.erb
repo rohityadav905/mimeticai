@@ -1,0 +1,51 @@
+<footer>
+  <div class="container-fluid section">
+    <div class="row">           
+      <ul id="footer">
+        <li class="mi_ai_company_info">
+          <ul>
+            <li><a href=<%= root_path %> class="company_logo"><img src="/assets/logo.png" /></a></li>
+            <li><a href=<%= root_path %> class="company_name">mimetic.ai</a></li>
+            <li><span class="company_address">6 Surrey Road, #06-02, <br />Singapore 307745</span></li>
+            <li><a href="mailto:hello@mimetic.ai" class="footer_email">hello@mimetic.ai</a></li>
+          </ul>
+        </li>
+        <li class="mi_ai_social">
+          <ul>
+            <li>Follow me on</li>
+            <li>
+              <a href="https://twitter.com/mimeticdotai" title="Twitter" class="twitter" target="_blank"></a>
+            </li>
+            <li>
+              <a href="http://bit.ly/2bNTRSN" title="LinkedIn" class="linkedin" target="_blank"></a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/mimeticassistant/?fref=ts" title="Facebook" class="facebook" target="_blank"></a>
+            </li>
+          </ul>
+        </li>
+        <li class="sitemap">Sitemap</li>
+        <li class="mi_ai_footer_menu">
+          <ul>                  
+            <li><%= link_to "pricing", pricing_path, method: "get" %></li>
+            <li><%= link_to "support", support_path, method: "get" %></li>
+            <li><%= link_to "How it works", how_it_works_path, method: "get" %></li>
+          </ul>
+        </li>
+        <li class="mi_ai_footer_menu">
+          <ul> 
+            <li><%= link_to "about", about_path, method: "get" %></li>
+            <li><%= link_to "terms", terms_path, method: "get" %></li>
+            <li><%= link_to "privacy", privacy_policy_path, method: "get" %></li>
+          </ul>
+        </li>
+        <li class="copyright">
+          <ul>
+            <li>Made with <span></span> in the +65</li>
+            <li><a href="#">Copyright © 2016 Forty Two Labs Pte. Ltd. All rights reserved</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>        
+  </div>
+</footer>

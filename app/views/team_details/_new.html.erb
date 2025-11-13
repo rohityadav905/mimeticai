@@ -1,0 +1,112 @@
+<div id="team_details" class="dashboard_right_item">
+  <div id="generic_error_message"></div>
+  <form class="teamdetails_form" method="POST" accept-charset="UTF-8" action="#" autocomplete="off" role="Form">
+    <ul>
+      <li>
+        <input type="text" name="companyname" placeholder="Company name" class="team_detail" id="company_name" value="<%= current_user.team_details.first.company_name %>" />
+      </li>
+      <li>
+        <input type="text" name="companydomain" placeholder="Company domain" class="team_detail" id="company_domain" value="<%= current_user.team_details.first.company_domain %>" />
+      </li>
+    </ul>
+    <ul>
+      <li>
+        <div class="multi-field-wrapper team_email_field">
+          <div class="multi-fields">
+            <div class="multi-field" >
+              <input type="text" name="adminemail" placeholder="Add email", class="add_team_email"/>
+              <div class="make_role">
+                <% TeamRole.all.each do |role| %>
+                  <span class="team_role" id="<%= role.id %>"><%= role.name %> | </span>
+                <% end %>
+                <span class="team_role">Clear </span>
+              </div>
+              <div class="ajax_loader_icon">
+                <img src="/assets/ajax-loader.gif" alt="Loading, Please wait..." />
+              </div>
+            </div>
+              <!-- <span class="add_more add-field">Add more email</span> -->
+          </div>
+        </div>
+      </li>
+      <li>
+        <div id="show_team_email">
+          <%= render 'team_details/show_email'%>
+        </div>
+      </li>
+    </ul>
+    <div class="default_team">
+      <div class="default_team_member">
+        <h3>Assistants</h3>
+        <p>Executive assistant &nbsp;&nbsp;&nbsp;Evie &nbsp;&nbsp;&nbsp;evie@mimetic.ai</p>
+        <p>Recruitment &nbsp;&nbsp;&nbsp;Shirley &nbsp;&nbsp;&nbsp;shirley@mimetic.ai</p>
+      </div>
+    </div>
+    <%= link_to 'Next', new_subscription_path, method: "get", class: "submit_btn" %>
+  </form>
+</div>
+<script type="text/javascript">
+
+  $(".team_detail").blur(function(){
+    var name = $('#company_name').val();
+    var domain  = $('#company_domain').val();
+    $.ajax({
+      type: "post",
+      url: "/team_details/",
+      data: { team_params: { company_name: name, company_domain: domain } }
+    });
+  });
+
+  $('.multi-field-wrapper').each(function() {
+    var $wrapper = $('.multi-fields', this);
+    $(".add-field", $(this)).click(function(e) {
+        $('.multi-field:first-child', $wrapper).clone(true).appendTo($wrapper).find('input').val('').focus();
+    });
+    $('.multi-field .remove-field', $wrapper).click(function() {
+        if ($('.multi-field', $wrapper).length > 1)
+            $(this).parent('.multi-field').remove();
+    });
+  });
+  // hide team roles
+  $(".team_role").hide();
+  // click on roles
+  $(".team_role").click(function(){
+    var role = this.id
+    if ($('.add_team_email').val()=="") {
+      $("#generic_error_message").html('Please enter valid Email address');
+    }
+    else
+    {
+      var emailReg = /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/;  
+      var emailaddress = $(".add_team_email").val();
+      if(!emailReg.test(emailaddress)) {
+        $("#generic_error_message").html('Please enter valid Email address');  
+      }
+      else {
+        $("#generic_error_message").html('');
+        $('.ajax_loader_icon').show();
+        $.ajax({
+          type: "post",
+          url: "/team_details/add_email/",
+          data: { email_params: { email: emailaddress, role: role  } }
+        }).done(function() {
+          $('.ajax_loader_icon').hide();
+        });
+        $('.add_team_email').val("");
+        $(".team_role").hide();
+      }
+    }
+  });
+
+  $(".add_team_email").keydown(function(){
+    $("#generic_error_message").html('');
+    $(".team_role").show();
+  });
+
+  $(".add_team_email").blur(function(){
+    setTimeout(function() {
+      $(".team_role").hide(); 
+      // $("#generic_error_message").html('');
+    }, 3000);
+  });
+</script>

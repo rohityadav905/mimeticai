@@ -1,0 +1,18 @@
+<% unless user_signed_in? %>
+	<section>
+	  <img src="/assets/banner/sign_up_banner_1.jpg" style="max-width: 100%; width: 100%;" />
+	</section>
+<% end %>
+
+<div class="modal fade" tabindex="-1" role="dialog" id="reconfirmation_token">
+  <div class="modal-body">
+    <div class="backend_waitlist">
+      <h3><span class="fa fa-check-circle-o"></span><%= resource.email %></h3>
+      <p>Your email <%= resource.email %> was confirmed already</p>
+      <%= link_to 'MimeticAi', root_path, method: 'get', class: "submit_btn submit_btnn"%>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+  $("#reconfirmation_token").modal('show');
+</script>

@@ -1,0 +1,208 @@
+<div id="personal_details" class="dashboard_right_item">
+  <div id="generic_error_message"></div>
+  <form class="personaldetails_form" method="" accept-charset="UTF-8" action="#" autocomplete="off" role="Form">
+    <ul>
+      <li>
+        <input type="text" name="firstname" placeholder="First Name" class="personal_detail  single_line" id="user_first_name" value= "<%= current_user.first_name %>" />
+        <input type="text" name="lastname" placeholder="Last Name" id="user_last_name"  class="personal_detail single_line" value= "<%= current_user.last_name %>" />
+      </li>
+      <li>
+        <input type="text" name="company" placeholder="Company" id="user_company_name"  class="personal_detail" value= "<%= current_user.company_name %>" />
+      </li>
+      <li>
+        <div id="locationField">
+          <input onFocus="geolocate()" id="autocomplete" placeholder="Office Address"  class="office_address personal_detail" type="text" value="<%= current_user.office_address%>"></input>
+          <input class="field" type="hidden" id="street_number"></input>
+          <input class="field" type="hidden" id="route"></input>
+          <div class="office_address_2">
+            <input type="text" id="locality" placeholder="City" class="personal_detail single_line"  value="<%= current_user.city %>"></input>
+            <input type="text" id="administrative_area_level_1" placeholder="State" class="personal_detail single_line"  value="<%= current_user.state %>">
+          </div>
+          <input class="field" type="hidden" id="postal_code"></input>
+        </div>
+        <a href="javascript:void(0);" class="help_icon" data-toggle="tooltip" data-placement="top" title="Please select office address"></a>
+      </li>
+    </ul>
+    <ul>
+      <li>
+        <input id="country" placeholder="Country" class="personal_detail" type="text" value="<%= current_user.country %>" disabled="disabled"></input>
+        <%#= time_zone_select :time_zone, ActiveSupport::TimeZone.all, nil, {include_blank: false, prompt: "Select Time Zone"}, id: "user_time_zone"%>
+        <!-- <cite class="chevron-down"></cite> -->
+        <a href="javascript:void(0);" class="help_icon" data-toggle="tooltip" data-placement="left" title="Please add country"></a>
+      </li>
+      <li>
+        <label>Contact Details :</label>
+      </li>
+      <li>
+        <div class="select_contact_type">
+          <%#= collection_select(:contact_type, :category_id, ContactType.all, :id, :name, {:prompt => "Phone", id:"select_contact_type"}) %>
+          <%= collection_select(:id, 0, ContactType.all, :id, :name,{}, {id:"select_contact_type", class: ""}) %>
+          <cite class="chevron-down"></cite>
+        </div>
+        <div>
+          <input type="text" class="country_code", value="<%= current_user.country.present? ? IsoCountryCodes.search_by_name(current_user.country).first.calling_code : '' %>" />
+        </div>
+        <a href="javascript:void(0);" class="help_icon" data-toggle="tooltip" data-placement="left" title="Please select contact type"></a>
+        <div class="multi-field-wrapper">
+          <div class="multi-fields">
+            <div class="multi-field" >
+              <input type="text" placeholder="Contacts" class="contact_type" data-id="contact_name_<%= Random.new.rand(1000) %>" />
+              <span class="contacts_save fa f-save">&#xf0c7</span>
+            </div>
+            <!-- <span class="add_more add-field">Add more contacts</span> -->
+          </div>
+        </div>
+        <div id="view_contacts">
+          <%= render 'user_details/view_contact_list'%>
+        </div>
+      </li>
+      <li>
+        <label>Accounts :</label>
+        <!-- <cite class="chevron-down"></cite> -->
+        <% current_user.alternate_emails.each do |email|%>
+          <div class="account_details">
+            <span class="email" title="<%= email.email%>"><%= email.email%></span>
+            <cite class="chevron-down collapse_email"></cite> 
+            <span class="action_type <%= current_user.email == email.email ? "active_email" : "remove_email" %>">
+            <% if current_user.email == email.email %>
+              <%= link_to 'Active', "javascript:void(0)", disabled: true  %>
+            <% else %>
+              <%= link_to 'Remove', user_detail_path(email.id), method: :delete, remote: true %>
+            <% end %>
+            </span> 
+            <span class="email_type"><%= email.email_type %></span>
+          </div>
+          <div class="user_activity">
+            <ul>
+              <li>
+                <input type="checkbox" class="my_calender" value="<%=email.id%>" id="my_calendar" checked="<%= email.my_calendar == true ? true : false %>"/>My Calendar/Default Calendar
+              </li>
+              <li>
+                <input type="checkbox" class="my_birthday" value="<%=email.id%>" id="my_birthdays" checked="<%= email.my_birthday == true ? true : false %>"/>My Birthdays
+              </li>
+            </ul>
+          </div>
+        <% end %>
+        <span class="add_more add_more_email">Add more emails</span>
+      </li>
+    </ul>
+  </form>
+  <%= link_to 'Next', events_path, method: "get", class: "submit_btn" %>
+</div>
+<%= render 'user_details/add_email' %>
+<%= render 'user_details/user_details_js' %>
+<%= render 'user_details/auto_address_js' %>
+
+<script type="text/javascript">
+  // keyup function
+  $(".personal_detail").blur(function(){
+    var firstname = $('#user_first_name').val();
+    var lastname  = $('#user_last_name').val();
+    var company   = $('#user_company_name').val();
+    var office    = $('#autocomplete').val();
+    var city      = $('#locality').val();
+    var state     = $('#administrative_area_level_1').val();
+    var country   = $('#country').val();
+    $.ajax({
+      type: "post",
+      url: "/user_details/",
+      data: { user_params: { first_name: firstname, last_name: lastname, company_name: company, office_address: office, city: city, state: state, country: country } }
+    });
+  });
+
+  // user timezone
+  $('#user_time_zone').change(function(){
+    var timezone  = $(this).val();
+    $.ajax({
+      type: "post",
+      url: "/user_details/",
+      data: { timezone: { time_zone: timezone } }
+    });
+  });
+
+  // add contact name
+  $(".contact_type").on('keyup',function(){
+    if($(".contact_type").val()!= ''){
+      $(".contacts_save").addClass('active');
+      return;
+    }
+    $(".contacts_save").removeClass('active');
+  });
+  $(".contacts_save").on('click',function(){
+    var contact_type  = $('#select_contact_type').val();
+    var calling_code  = $('.country_code').val();
+    var contacts_data = $(".contact_type").val();
+    if(contacts_data == "") {
+      return false;
+    }
+
+    $.ajax({
+      type: "post",
+      url: "/user_details/add_contact/",
+      data: { contact_params: { contact_type: contact_type, contact_name: contacts_data, calling_code: calling_code  } }
+    });
+    $('.contact_type').val("");
+    $(".contacts_save").removeClass('active');
+  });
+
+  // nil value of contacts
+  $("#select_contact_type").change(function(){
+    $('.contact_type').val("");
+    if($(this).val() == 1) {
+      $('.country_code').show(); 
+      $('.multi-field-wrapper').removeClass('other');
+      return false;
+    }
+    $('.multi-field-wrapper').addClass('other');
+    $('.country_code').hide();
+  });
+
+  // select the country code when click on mobile
+  /*$('select>option:eq(0)').click(function(){
+    // window.location.reload();
+    var calling_code  = $('.country_code').val();
+    // if ($('.country_code').val()=="") {
+    //   document.getElementById("subscription_error").innerHTML = "Need to fill country name*";
+    // }
+    $('.country_code').show();
+  });*/
+
+  // add more email pop up
+  $(".add_more_email").click(function() {
+    $('#add_more_alternate_email').modal('show')
+  });
+
+  $(".my_calender").click(function(){
+    var calendar  = $(this).val();
+    $.ajax({
+      type: "post",
+      url: "/user_details/add_my_calendar/",
+      data: { my_calendar: { my_calendar: calendar } }
+    });
+  });
+
+  $(".my_birthday").click(function(){
+    var birthday  = $(this).val();
+    $.ajax({
+      type: "post",
+      url: "/user_details/add_my_birthday/",
+      data: { my_birthday: { my_birthday: birthday } }
+    });
+  });
+
+  // add more input fields
+  $('.multi-field-wrapper').each(function() {
+    var $wrapper = $('.multi-fields', this);
+    $(".add-field", $(this)).click(function(e) {
+        $('.multi-field:first-child', $wrapper).clone(true).appendTo($wrapper).find('input').val('').focus();
+    });
+    $('.multi-field .remove-field', $wrapper).click(function() {
+        if ($('.multi-field', $wrapper).length > 1)
+            $(this).parent('.multi-field').remove();
+    });
+
+    $(".account_details .collapse_email").on('click', function() {
+      $(this).parent().next('.user_activity').slideToggle();
+    });
+  });
+</script>

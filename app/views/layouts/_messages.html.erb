@@ -1,0 +1,19 @@
+<div class="modal fade" tabindex="-1" role="dialog" id="notice_message">
+  <div class="modal-body">
+    <div class="backend_waitlist">
+      <% devise_flash %>
+      <% flash.each do |key, value| %>
+        <div class="alert alert-message alert-<%= key %>">
+          <a href="#" data-dismiss="alert" class="close"></a>
+          <%= value %>
+        </div>
+      <% end %>
+      <% flash = "" %>
+      <button type="button" class="submit_btn" data-dismiss="modal">Close</button>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  $("#notice_message").modal('show');
+</script>

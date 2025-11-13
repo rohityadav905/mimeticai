@@ -1,0 +1,24 @@
+<section>
+  <div id="mi_ai_signup">
+    <img src="/assets/banner/sign_up_banner_1.jpg" style="max-width: 100%;width: 100%;" />
+    <div id="sign_up">
+      <div class="text-center content">
+        <div class="content_banner">
+          <h2>Sign Up Now</h2>
+          <p>Let's team up for 30 days. It's completely free. I don't need your credit card just your email will do...</p>
+          <%= render "users/registrations/new" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<%= render 'homes/agree_auth' %>
+<% if session[:user] == "wishlist" %>
+  <%= render 'homes/wishlist' %>
+  <% session[:user] = ""%>
+<%end %>
+<% if User.where(email: resource.email)[0].present? %>
+  <%= render 'homes/already_exist' %>
+<% end %>
+<%= render 'homes/home_js'%>
+

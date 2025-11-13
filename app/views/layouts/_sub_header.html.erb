@@ -1,0 +1,9 @@
+<div class="signup-trial">
+	<div class="container-fluid">
+		<span>You have <%= (current_user.remaining_day.to_date + 30.days - Date.today).to_i %> days left in your trial</span>
+		<p>
+			<span>Click HERE to UPGRADE your plan</span>
+			<button type="button" class="submit_btn submit_btn_diff">Get Evie for your company</button>
+		</p>
+	</div>
+</div>

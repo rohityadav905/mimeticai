@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <% if params[:action] == "how_it_works" %>
+    <title>How It Works</title>
+    <% elsif params[:action] == "about" %>
+    <title>About</title>
+    <% elsif params[:action] == "pricing" %>
+    <title>Pricing</title>
+    <% elsif params[:action] == "support" %>
+    <title>Support</title>
+    <% elsif params[:action] == "contact_us" %>
+    <title>Say Hello</title>
+    <% else %>
+    <title>MimeticAi</title>
+    <% end %>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta content="width=device-width, maximum-scale=1" name="viewport" />
+    <meta name="application-name" content="Mimetic AI" />
+    <meta name="description" content="Mimetic AI" />
+    <link rel="shortcut icon" href="/assets/favicon.jpg" type="image/x-icon" />
+    <%= csrf_meta_tags %>
+    <%= stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+    <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
+  </head>
+
+  <body>
+    <div class="container">
+      <%= render 'layouts/main_header' %>
+      <% if (flash.present?) && (flash[:notice] != "devise_confirm") %>
+        <%= render 'layouts/messages' %>
+      <% end %>
+      <% if (user_signed_in? && !(controller_name == "homes"))%>
+        <section>
+          <!-- <img src="/assets/banner/sign_up_banner_1.jpg" style="max-width: 100%; width: 100%;" /> -->
+          <div class="row" id="dashboard_container">
+            <%= render 'layouts/sub_header' %>
+            <%= render 'layouts/left_side_bar' %>
+            <div class="col-xs-12 col-sm-9 col-md-9" id="right_container">
+              <%= yield %>
+            </div>
+          </div>
+        </section>
+      <% else %>
+        <section>
+          <div class="container-fluid">
+            <div class="row">
+              <%= yield %>
+            </div>
+          </div>
+        </section>
+      <% end %>
+      <%= render 'layouts/footer'%>
+    </div>
+  </body>
+</html>
+<%= render 'layouts/layout_script'%>

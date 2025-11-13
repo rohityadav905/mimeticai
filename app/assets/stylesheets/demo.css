@@ -1,0 +1,35 @@
+.slider { margin:0 0 10px!important;}
+#carousel li {margin-right: 5px;}
+#carousel img {display: block; opacity: .5; cursor: pointer;}
+#carousel img:hover {opacity: 1;}
+#carousel .flex-active-slide img {opacity: 1; cursor: default;}
+
+/* Layout
+***********************/
+#container {padding: 60px 40px 100px;}
+header {width: 420px; float: left;}
+#main {width:704px;overflow: hidden;height:370px;}
+aside h3 {float: left;}
+
+/* Media Queries
+***********************/
+
+
+
+@media screen and (max-width: 1024px) {
+	.contentcontainer_one .fullimage_container .contentdetail_wrapper .contentdetail_wrapper_content .sidebar{margin-right:0;}
+}
+@media screen and (max-width: 1023px) {
+  #main {    margin: 0 auto;width: 462px;height:370px;    margin-top: -3px;}
+}
+@media screen and (max-width: 767px) {
+  #main { margin: 0 auto;width: 560px;height:370px;}
+  .flexslider .slides img,.flexslider2 .slides img,.flexslider3 .slides img,.flexslider4 .slides img{}
+  ul#slides{margin-left: 50px;}
+}
+@media screen and (max-width: 414px) {
+  #main {    margin: 0 auto;width: 320px;height:370px;}
+  .flexslider .slides img,.flexslider2 .slides img,.flexslider3 .slides img,.flexslider4 .slides img{}
+}
+
+

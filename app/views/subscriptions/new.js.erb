@@ -1,0 +1,5 @@
+$("#right_container").html("<%= j (render(partial: 'new' )) %>")
+
+<% if @msg.present? %>
+	$('#subscription_error').html("<%= @msg %>");
+<% end %>

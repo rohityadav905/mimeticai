@@ -1,0 +1,38 @@
+<div class="col-xs-12 col-sm-3 col-md-3" id="left_container">
+  <ul class="dashboard_menu">
+    <li id="dashboard" class="<%= (controller_name=="dashboards") ? "active" : "" %>">
+      <%= link_to dashboards_path, method: 'get' do %>
+        <h3>dashboard</h3>
+      <% end %>
+    </li>
+
+    <li id="personal" class="<%= (controller_name=="user_details") ? "active" : "" %>">
+      <%= link_to new_user_detail_path, method: 'get' do %>
+        <h3>personal details</h3>
+      <% end %>
+    </li>
+
+    <li id="preferences" class="<%= (controller_name=="events") ? "active" : "" %>">
+      <%= link_to events_path, method: 'get' do %>
+        <h3>preferences</h3>
+      <% end %>
+    </li>
+    <%# if current_user.subscriptions.where(:plan_id => "1")[0].present? %>
+      <!-- <li id="team" class="disabled" disable=true>
+        <h3>team details</h3>
+      </li> -->
+      <%# else %>
+      <li id="team" class="<%= (controller_name=="team_details") ? "active" : "" %>">
+        <%= link_to new_team_detail_path, method: 'get' do %>
+          <h3>team details</h3>
+        <% end %>
+      </li>
+      <%# end %>
+
+      <li id="billing" class="<%= (controller_name=="subscriptions") ? "active" : "" %>">
+        <%= link_to new_subscription_path, method: 'get' do %>
+          <h3>billing</h3>
+        <% end %>
+      </li>
+    </ul>
+  </div>

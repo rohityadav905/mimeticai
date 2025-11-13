@@ -1,0 +1,1493 @@
+#dashboard_container, .backend_waitlist, .backend_sign_in {
+	display: block;
+}
+/*-----------------Start of Sign Up Email Id--------------*/
+#mi_ai_signup #sign_up p {
+	max-width: 430px;
+}
+
+.submit_btn {
+	font-weight:400;
+	padding: 5px 10px;
+	border-radius: 3px;
+	display: block;
+	margin: 20px auto 0;
+	border: none;
+	text-transform:uppercase;
+	cursor: pointer;
+	background: #64849b;
+	color: #fff;
+}
+
+.submit_btn_diff {
+	padding: 5px 10px;
+	background: #7eb1b2;
+}
+
+.submit_btn.disable {
+	opacity: 0.5;
+	cursor: default;
+}
+
+.btn_unique {
+	background: #1a1c29;
+	padding: 10px 20px;
+}
+
+/*-----------------End of Sign Up Email Id--------------*/
+
+/*-----------------Start of Waitlist--------------*/
+.backend_waitlist{
+	position:relative;
+	padding: 20px;
+	text-align: center;
+	background:#fff;
+	margin: 0 auto;
+	max-width: 500px;
+}
+
+.backend_waitlist h3{
+	text-transform:uppercase;
+	font-weight: 400;
+	margin-bottom: 25px;
+	font-size: 16px;
+	margin-top: 0;
+	margin-bottom: 15px;
+}
+
+.backend_waitlist h3 span{
+	color:#7eb1b2;
+	margin-right: 5px;
+	font-size:24px;
+	position: relative;
+	top: 3px;
+}
+
+.backend_waitlist p a{
+	text-decoration:underline;
+}
+
+.backend_waitlist .close{
+	position:absolute;
+	top:10px;
+	right:12px;
+	font-size: 16px;
+	color:#000;
+	opacity: 1;
+}
+/*-----------------End of Waitlist--------------*/
+
+/*-----------------Start of terms and conditions--------------*/
+.backend_sign_in{
+	position: relative;
+	padding: 20px 30px;
+	text-align: center;
+	background: #fff;
+	max-width: 500px;
+	margin: 0 auto;
+	overflow: hidden;
+}
+
+
+.backend_sign_in h3{
+	text-transform:uppercase;
+	font-weight: 400;
+	margin-bottom: 25px;
+	font-size: 16px;
+	margin-top: 0;
+	margin-bottom: 15px;
+}
+
+.backend_sign_in h3 span{
+	color:#7eb1b2;
+	margin-right: 5px;
+	font-size:24px;
+	position: relative;
+	top: 3px;
+}
+
+.backend_sign_in p a{
+	text-decoration:underline;
+}
+
+.backend_sign_in .close{
+	position:absolute;
+	top:10px;
+	right:12px;
+	font-size: 16px;
+	color:#000;
+	opacity: 1;
+}
+
+.backend_sign_in .terms_condition{
+	border:1px solid #d3d6d5;
+	height:80px;
+	overflow:auto;
+	text-align: left;
+	padding: 10px;
+}
+
+.backend_sign_in .terms_condition span{
+	font-weight:400;
+	display: table;
+}
+
+.backend_sign_in .agreed{
+	text-align:left;
+	padding-top: 10px;
+}
+
+.backend_sign_in .agreed .checkbox{
+	background:none;
+	margin:2px 10px 0 0;
+	font-size:16px;
+	float: left;
+}
+
+.backend_sign_in .sync{
+	text-align: left;
+	overflow:hidden;
+}
+
+.backend_sign_in .sync div{
+	display:inline;
+	border: 1px solid #d3d6d5;
+	border-radius:2px;
+	margin-right:42px;
+	width: 175px;
+	float: left;
+	text-align: right;
+	cursor:pointer;
+	position: relative;
+}
+
+.backend_sign_in .sync .google_account{
+	background: url(/assets/google-icons.png) no-repeat 14px center;
+}
+.backend_sign_in .sync div input {
+	width: 175px;
+	height: 30px;
+	position: absolute;
+	left: 0;
+	opacity: 0;
+	margin-top: 0;
+}
+
+.backend_sign_in .sync div.office_365_account{
+	background: url(/assets/office-365-icons.png) no-repeat 14px center;
+}
+
+.backend_sign_in .sync span{
+	width: 130px;
+	float: right;
+	text-align: center;
+	cursor:pointer;
+	height: 30px;
+	line-height: 30px;
+}
+
+.backend_sign_in .sync span:last-child{
+	margin:0;
+}
+
+.backend_sign_in .sync input:hover, .backend_sign_in .sync .selected {
+	background:#64849b;
+	color:#fff;
+	cursor: pointer;
+}
+
+@media only screen and (max-width: 300px) {
+	
+	.backend_sign_in .sync span {
+		clear: both;
+		margin-bottom: 10px;
+		margin-right: 0;
+	}
+}
+
+@media only screen and (min-width: 301px) and (max-width: 350px) {
+	.backend_sign_in .sync div, .backend_sign_in .sync div input {
+		width: 110px;
+		overflow: hidden;
+		margin: 0;
+	}
+	
+	.backend_sign_in .sync div {
+		margin-right: 5px;
+	}
+	
+	.backend_sign_in .sync span {
+		width: 88px;
+		font-size: 9px;
+		text-align: center;
+	}
+}
+
+@media only screen and (max-width: 767px) {
+	.backend_sign_in {
+		padding: 20px 10px;
+	}
+}
+
+@media only screen and (min-width: 351px) and (max-width: 419px) {
+
+	.backend_sign_in .sync div, .backend_sign_in .sync div input {
+		width: 130px;
+		margin-right: 5px;
+		overflow: hidden;
+	}
+	
+	.backend_sign_in .sync span {
+		width: 100px;
+		font-size: 9px;
+	}
+}
+
+
+@media only screen and (min-width: 420px) and (max-width: 479px) {
+
+	.backend_sign_in .sync div {
+		background-position: 12px center !important;
+	}
+	
+	.backend_sign_in .sync div, .backend_sign_in .sync div input {
+		width: 160px;
+		margin-right: 10px;
+		overflow: hidden;
+	}
+	
+	.backend_sign_in .sync span {
+		width: 120px;
+	}
+}
+
+@media only screen and (min-width: 480px) and (max-width: 551px) {
+
+	.backend_sign_in .sync div, .backend_sign_in .sync div input {
+
+		margin-right: 25px;
+		overflow: hidden;
+	}
+	
+}
+/*-----------------End of terms and conditions--------------*/
+
+
+/*-----------------Start of Dashboard--------------*/
+#dashboard_container .signup-trial {
+	background: #323234;
+	height: 45px;
+	line-height: 45px;
+	color: #fff;
+	font-size: 14px;
+	padding: 0 20px;
+	font-weight: 300;
+}
+
+#dashboard_container .signup-trial .container-fluid {
+	max-width: 1100px;
+}
+
+#dashboard_container .signup-trial span {
+	float: left;
+	text-transform: uppercase;
+}
+#dashboard_container .signup-trial p {
+	float: right;
+	padding: 0;
+}
+
+#dashboard_container .signup-trial button {
+	text-transform: inherit;
+	padding: 0 10px;
+	margin: 7px 0 0 10px;
+	float: right;
+	height: 30px;
+	line-height: 30px;
+}
+
+@media only screen and (max-width: 680px) {
+	#dashboard_container .signup-trial {
+		overflow: hidden;
+		line-height: 26px;
+	}
+	
+	#dashboard_container .signup-trial span {
+		float: none;
+		display: block;
+		text-align: center;
+	}
+	
+	#dashboard_container .signup-trial p {
+		max-width: 214px;
+		margin: 0 auto;
+		float: none;
+	}
+	
+	#dashboard_container .signup-trial button {
+		margin: 10px auto;
+		float: none;
+		clear: both;
+	}
+}
+
+#dashboard_container  {
+	margin: 0;
+}
+
+#dashboard_container #left_container {
+	background: #1a1c29;
+	padding: 0;
+}
+
+#dashboard_container #right_container {
+	background: #fff;
+	padding: 0 30px;
+}
+
+#dashboard_container .col-xs-12 .dashboard_menu {
+}
+
+#dashboard_container .col-sm-4 .dashboard_menu li {
+	text-align: right;
+	padding: 0 20px 0 20px;
+}
+
+#dashboard_container .col-xs-12 .dashboard_menu li {
+	text-align: center;
+}
+
+#dashboard_container .dashboard_menu li {
+	margin-bottom: 5px;
+	background: #2d3646;
+	height: 45px;
+	line-height: 45px;
+	color: #fff;
+	cursor: pointer;
+}
+
+#dashboard_container .dashboard_menu li a {
+	color: #fff;
+	display: block;
+	overflow: hidden;
+	padding: 0 0 0 20px;
+}
+
+#dashboard_container .dashboard_menu li.active {
+	background: #7db1b1;
+}
+
+#dashboard_container .dashboard_menu li h3 {
+	line-height: 45px;
+	font-size: 15px;
+	display: inline-block;
+	margin: 0;
+	text-align: left;
+	min-width: 166px;
+}
+
+#dashboard_container .dashboard_menu li h3 a {
+	color: #fff;
+	display: inline-block;
+}
+
+
+#dashboard_container .dashboard_menu li#dashboard h3 {
+	background: url(/assets/dashboard-icon.png) no-repeat left center;
+	padding-left: 30px;
+}
+
+#dashboard_container .dashboard_menu li#personal h3 {
+	background: url(/assets/personal-icon.png) no-repeat left center;
+	padding-left: 30px;
+}
+
+#dashboard_container .dashboard_menu li#preferences h3 {
+	background: url(/assets/prefrences-icon.png) no-repeat left center;
+	padding-left: 30px;
+}
+
+#dashboard_container .dashboard_menu li#team h3 {
+	background: url(/assets/team-icon.png) no-repeat left center;
+	padding-left: 30px;
+}
+
+#dashboard_container .dashboard_menu li#billing h3 {
+	background: url(/assets/billing-icon.png) no-repeat left center;
+	padding-left: 30px;
+}
+
+/*-----------------End of Dashboard--------------*/
+
+
+/*-----------------Start of Genric Form CSS--------------*/
+
+input [type="email"], input[type="text"], input[type="password"], input[type="tel"], select {
+    position: relative;
+    vertical-align: middle;
+    margin: 0 0;
+    border: none;
+    outline: none;
+    color: #2f323a;
+    border-radius: 0;
+    transition: all 0.2s linear;
+	padding-top: 10px;
+}
+
+input[type="text"], input[type="tel"], input[type="password"], input[type="email"], select {
+	border-bottom:1px solid #d3d6d5;
+	width: 100%;
+	height: 30px;
+	box-shadow: none;
+}
+
+@media only screen and (max-width: 550px) {
+	input[type="text"], select {
+		width: 100%;
+	}
+	
+	.submit_btn {
+		padding: 10px;
+	}
+}
+
+@media only screen and (max-width: 767px) {	
+	#dashboard_container .signup-trial {
+		margin-bottom: 5px;
+		font-size: 12px;
+		padding: 10px 0 5px;
+		height: auto;
+	}
+}
+
+/*-----------------End of Genric Form CSS--------------*/
+
+/*-----------------Start of Personal Details--------------*/
+#billing_details, #dashboard_details, #team_details, #preferences_details {
+	display: block;
+}
+
+.dashboard_right_item {
+	max-width: 700px;
+	min-height: 400px;
+	margin: 20px auto 10px;
+	position: relative;
+}
+
+.dashboard_right_item ul {
+	width: 250px;
+	float: left;
+}
+
+#personal_details .personaldetails_form {
+	overflow: hidden;
+}
+
+#personal_details .personaldetails_form ul {
+	width: 42%;
+	margin-right: 5%;
+}
+
+#personal_details .personaldetails_form ul:nth-child(even) {
+	float: right;
+}
+
+#personal_details .personaldetails_form .submit_btn {
+	margin-right: 40px;
+}
+
+.dashboard_right_item .submit_btn {
+	float: right;
+	margin: 20px;
+	text-align: center;
+	clear: both;
+}
+
+.dashboard_right_item ul li {
+	margin-bottom: 20px;
+	float: left;
+	position: relative;
+	width: 100%;
+}
+
+.dashboard_right_item ul li .account_details {
+	margin: 10px 0;
+	padding: 0;
+	overflow: hidden;
+}
+
+.dashboard_right_item ul li .account_details .email {
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	overflow: hidden;
+	display: inline-block;
+	width: 98px;
+	padding-top: 5px;
+}
+
+.dashboard_right_item ul li .account_details .email_type {
+	float: right;
+	padding: 5px 10px 0;
+}
+
+.dashboard_right_item ul li .account_details .action_type {
+	float: right;
+	background-color: #e27671;
+	padding: 5px 0;
+	border-radius: 5px;
+	color: #fff;
+	cursor: pointer;
+	min-width: 55px;
+	text-align: center;
+	font-size: 10px;
+}
+
+.dashboard_right_item ul li .account_details .action_type.active_email {
+	background-color: #7db1b1;
+}
+.dashboard_right_item ul li .account_details .action_type a {
+	color: #fff;
+}
+
+.office_address {
+	padding-right: 20px;
+}
+
+cite.chevron-down {
+	background: url(/assets/chevron-down-icon.png) no-repeat left center;
+	width: 15px;
+	height: 15px;
+	position: absolute;
+	right: 0;
+	top: 13px;
+}
+
+.help_icon {
+	background: url(/assets/help-icon.png) no-repeat left center;
+	width: 15px;
+	height: 15px;
+	display: inline-block;
+	vertical-align: bottom;
+	margin-left: 5px;
+	cursor: pointer;
+	position: absolute;
+	right: -20px;
+	top: 13px;
+}
+
+.add_more {
+	background: url(/assets/add-more-icon.png) no-repeat left center;
+	padding-left: 20px;
+	display: inline-block;
+	position: absolute;
+	right: 0;
+	bottom: -20px;
+	cursor: pointer;
+}
+
+.remove_field {
+	background: url(/assets/remove_field.png) no-repeat left center;
+	padding-left: 20px;
+	display: inline-block;
+	position: absolute;
+	right: 0;
+	bottom: 3px;
+	cursor: pointer;
+}
+
+select {
+-webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #fff;
+}
+.dashboard_right_item .form-control{
+	border:none;
+	border-bottom:1px solid #d3d6d5;
+	box-shadow: none;
+	float: left;
+	font-size: 12px;
+	padding: 10px 0 0;
+	border-radius: 0;
+	background: none;
+	height: 30px;
+}
+
+#personal_details .personaldetails_form label {
+	color: #808080;
+	display: block;
+	font-weight: bold;
+	padding-top: 11px;
+	margin-bottom: 0;
+	font-size: 13px;
+}
+
+.dashboard_right_item .companyname input{
+	width:260px;
+}
+
+.dashboard_right_item .phone option:first-child{
+	background:#c8c8c8;
+}
+.dashboard_right_item .phone-option{
+	float: left;
+	clear: left;
+}
+
+.user_activity {
+ background: #f2f2f2;
+ padding: 5px 10px;
+ overflow: hidden;
+}
+
+
+#personal_details .collapse_email {
+	float: right;
+	margin-left: 5px;
+	position: relative;
+	top: 7px;
+	cursor: pointer;
+}
+
+#personal_details .personaldetails_form .user_activity ul {
+ 	margin-right: 0;
+ 	width: 100%;
+}
+.user_activity ul li {
+ 	margin: 5px 0;
+}
+.user_activity ul li input {
+	 float: left;
+	 margin-right: 5px;
+}
+
+#personal_details .single_line {
+	width: 48.5%;
+	float: left;
+}
+
+#personal_details ul li input:first-child {
+	margin-right: 3%;
+}
+
+.office_address_2 {
+	margin-top: 15px;
+}
+
+#locationField {
+	overflow: hidden;
+}
+
+#view_contacts {
+	clear: both;
+	overflow: hidden;
+}
+
+#view_contacts p {
+	margin: 10px 0 0;
+}
+
+#personal_details #user_last_name, 
+#personal_details #administrative_area_level_1,
+#personal_details #user_last_name {
+	float: none;
+}
+
+@media only screen and (max-width: 550px) {
+	.dashboard_right_item ul {
+		width: 100% !important;
+	}
+	
+	.dashboard_right_item ul li {
+		float: none;
+	}
+	
+	.dashboard_right_item ul li:nth-child(odd) {
+		margin-right: 0;
+	}
+	.dashboard_right_item .form-control {
+		float: none;
+	}
+	
+	.dashboard_right_item .submit_btn {
+		width: 100%;
+		margin: 20px 0;
+		position: none;
+		display: inline-block;
+	}
+
+
+	#personal_details .personaldetails_form ul {
+		margin-right: 0;
+	}
+}
+
+@media only screen and (max-width: 320px) {
+	.dashboard_right_item ul li .account_details .email {
+		width: 83px;
+	}
+}
+
+@media only screen and (min-width: 360px) and (max-width: 550px) {
+	.dashboard_right_item ul li .account_details .email {
+		width: 138px;
+	}
+}
+
+@media only screen and (min-width: 551px) and (max-width: 565px) {
+	.dashboard_right_item ul {
+		width: 225px;
+	}
+}
+@media only screen and (min-width: 566px) and (max-width: 600px) {
+	.dashboard_right_item ul {
+		width: 236px;
+	}
+}
+@media only screen and (min-width: 601px) and (max-width: 620px) {
+	.dashboard_right_item ul {
+		width: 250px;
+	}
+}
+@media only screen and (min-width: 601px) and (max-width: 680px) {
+	.dashboard_right_item ul {
+		width: 235px;
+	}
+}
+
+@media only screen and (min-width: 768px) and (max-width: 793px) {
+	.dashboard_right_item ul {
+		width: 225px;
+	}
+	
+	#dashboard_container .signup-trial {
+		font-size: 13px;
+	}
+
+	.dashboard_right_item ul li .account_details .email {
+		width: 83px;
+	}
+
+	.dashboard_right_item ul li .account_details .email_type {
+		font-size: 10px;
+	}
+}
+@media only screen and (min-width: 794px) and (max-width: 850px) {
+	.dashboard_right_item ul {
+		width: 235px;
+	}
+}
+@media only screen and (min-width: 768px) and (max-width: 900px) {
+	#dashboard_container .dashboard_menu li h3 {
+		font-size: 13px;
+		min-width: 150px;
+	}
+
+	#dashboard_container .signup-trial {
+		font-size: 13px;
+	}
+
+	#dashboard_container .dashboard_menu li a {
+		padding: 0;
+	}
+}
+/*-----------------End of Personal Details--------------*/
+
+
+/*-----------------Start of Billing Details--------------*/
+#billing_details .billing_details_form {
+	overflow: hidden;
+}
+
+#billing_details .billing_details_form ul {
+	width: 48%;
+}
+
+#billing_details .billing_details_form .packages_plans ul {
+	width: auto;
+}
+
+#billing_details.dashboard_right_item ul li {
+	overflow: hidden;
+}
+
+#billing_details.dashboard_right_item ul.cc-details {
+	margin-right: 4%;
+}
+
+.btn {
+	margin-top: 40px;
+}
+
+#billing_details .billing_details_form .btn {
+	clear: both;
+	float: right;
+	padding: 0;
+}
+
+#billing_details .billing_details_form .btn .submit_btn {
+	margin: 0;
+}
+
+/*#free_plan {
+	background-color: #f2f7f7;
+}
+
+#basic_plan {
+	background-color: #eff2f5;
+}
+
+#deluxe_plan {
+	background-color: #eaebed;
+}
+
+#luxury_plan {
+	background-color: #fdf8ec;
+}*/
+
+#billing_details .packages_plans {
+	overflow: hidden;
+}
+
+.payment_plans {
+	width: 170px;
+	margin: 0 5px 20px 0;
+	float: left;
+}
+
+.payment_plans .action_btn {
+	background: grey;
+	text-align: center;
+	height: 40px;
+	line-height: 40px;
+	border-radius: 5px;
+	display: block;
+	margin-top: 10px;
+	color: #fff;
+	font-weight: normal;
+	cursor: pointer;
+}
+
+.payment_plans.selected .action_btn {
+	background: #7cb0b0;
+}
+
+.packages_plans .plans_content {
+	overflow: hidden;
+	border-radius: 5px;
+	cursor: pointer;
+	padding: 0 10px;
+	min-height: 320px;
+	background: #f2f7f7;
+}
+
+.packages_plans .payment_plans.selected {
+	color: #fff;
+}
+
+.packages_plans .payment_plans.selected .plans_content {
+	background-color: #7cb0b0;
+	border: 2px solid grey;
+}
+
+.payment_plans h4 {
+	text-transform: uppercase;
+	font-size: 13px;
+	line-height: 20px;
+	border-bottom: 1px solid;
+	padding-bottom: 5px;
+	margin-top: 0;
+}
+
+.payment_plans input {
+	display: none;
+}
+
+.payment_plans ul  {
+	width: 100%;
+}
+
+.payment_plans ul li {
+	margin-bottom: 10px;
+	font-size: 11px;
+}
+
+.payment_plans .price {
+    float: left;
+    margin-right: 5px;
+    padding-top: 5px;
+}
+.packages_plans #free_plan .active_users {
+    display: inline-block;
+    padding: 25px 0 0;
+}
+.payment_plans .active_users {
+    padding: 15px 0 0;
+}
+
+.payment_plans.selected .active_users {
+	padding: 13px 0 0;
+}
+
+.packages_plans #free_plan.selected .active_users {
+	padding: 23px 0 0;
+}
+.payment_plans .active_users span {
+    text-transform: uppercase;
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.packages_plans  #free_plan .active_users span {
+	font-size: 30px;
+	float: left;
+	font-weight: normal;
+	position: relative;
+	top: -8px;
+}
+
+.packages_plans  #free_plan .active_users cite {
+	width: 37px;
+	margin-left: 5px;
+	padding-top: 2px;
+}
+
+.payment_plans .active_users cite {
+    width: 65px;
+    display: inline-block;
+    font-size: 9px;
+}
+.payment_plans .price cite {
+    font-size: 14px;
+    position: relative;
+    top: -10px;
+}
+.payment_plans .price span {
+    font-size: 30px;
+    font-weight: 300;
+}
+
+#card_number_cvv, #card_expiration_month_year, #biller_city_zipcode {
+	width: 100%;
+	float: left;
+}
+
+#card_number_cvv input.cc-number {
+	float: left;
+	width: 70%;
+}
+
+#card_number_cvv input.cc-cvc {
+	width: 27%;
+	text-align: right;
+	margin-left: 3%;
+}
+
+#card_expiration_month_year div {
+	position: relative;
+	float: left;
+	width: 48.5%;
+}
+
+#card_expiration_month_year div#expiration_year {
+	margin-left: 3%;
+}
+
+#card_expiration_month_year select {
+	width: 100%;
+	padding: 10px 5px 0;
+}
+
+#biller_city_zipcode #biller_city {
+	position: relative;
+	width: 70%;
+	float: left;
+}
+
+#biller_city_zipcode #postal_code {
+	width: 27%;
+	text-align: right;
+	margin-left: 3%;
+}
+
+#biller_city_zipcode #biller_city input {
+	width: 100%;
+}
+#biller_city_zipcode #postal_code input {
+	width: 100%;
+}
+
+#payment_type {
+	margin-top: 10px;
+}
+
+#payment_type span {
+	margin-right: 10px;
+}
+
+.dashboard_right_item #billing_details .submit_btn {
+	margin: 0;
+}
+
+#payment_type span.visa {
+	background: url(/assets/visa.png) no-repeat 18px center;
+	display: inline-block;
+	width: 65px;
+	height: 18px;
+}
+
+#payment_type span.master_card {
+	background: url(/assets/master-card.png) no-repeat 15px center;
+	display: inline-block;
+	width: 49px;
+	height: 20px;
+}
+
+#payment_type span.american_express {
+	background: url(/assets/american-express.png) no-repeat 15px center;
+	display: inline-block;
+	width: 48px;
+	height: 20px;
+}
+
+@media only screen and (max-width: 550px) {
+	#card_number_cvv, #card_expiration_month_year, #biller_city_zipcode {
+		width: 100%;
+	}
+	
+	.payment_plans {
+		width: 100%;
+	}
+	
+	.btn {
+		margin-top: 0;
+		padding: 0;
+		width: 100%;
+	}
+	
+	.payment_plans h4 {
+		clear: both;
+		padding-top: 10px;
+	}
+}
+
+@media only screen and (max-width: 400px) {
+	.payment_plans .active_users cite {
+		width: auto;
+	}
+}
+
+@media only screen and (min-width: 401px) and (max-width: 700px) {
+	.payment_plans {
+		width: 48%;
+	}
+
+	.payment_plans:nth-child(even) {
+		float: right;
+		margin-right: 0;
+	}
+}
+
+@media only screen and (min-width: 701px) and (max-width: 1032px) {
+	.payment_plans {
+		width: 24%;
+	}
+}
+
+@media only screen and (min-width: 768px) and (max-width: 850px) {
+	.payment_plans {
+		width: 48%;
+	}
+
+	.payment_plans:nth-child(even) {
+		float: right;
+		margin-right: 0;
+	}
+}
+
+/*-----------------End of Billing Details--------------*/
+
+.backend_sign_in {
+  display: block !important;
+}
+
+.backend_waitlist{
+  display: block !important;
+}
+.wishlist_btn{
+	width: 140px !important;
+}
+.login_account {
+	background-color: white !important;
+  color: black !important;
+}
+.calendar_page{
+	max-width: 780px !important;
+}
+.fc-header-right, .fc-header-left, .fc-agenda-divider-inner, .fc-agenda-allday, .fc-agenda-divider{
+	display: none !important;
+}
+#calendar{
+	margin-top: 20px !important;
+}
+.closon {
+	color: #fff;
+  cursor: pointer !important;
+  opacity: 0;
+  padding: 3px;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 1;
+}
+
+/*.fc-agenda-slots td div {
+	height: 30px;
+}*/
+
+.fc-agenda-slots tr.fc-slot0 td {
+	border-top: 1px solid #ccc;
+}
+
+.fc-view, .fc-view > div > div:last-child {
+	height: 1100px !important;
+}
+
+
+.fc-event-skin:hover .closon {
+  z-index: 2;
+  opacity: 100 !important;
+}
+
+@media only screen and (min-width: 1024px) {
+	.fc-event-vert{
+		width:104px !important;
+	}
+}
+.fc-event-vert .fc-event-time{
+  white-space: normal;
+}
+.fc-sun.fc-col0.fc-widget-header, .fc-mon.fc-col1.fc-widget-header, .fc-tue.fc-col2.fc-widget-header, .fc-wed.fc-col3.fc-widget-header, .fc-thu.fc-col4.fc-widget-header, .fc-fri.fc-col5.fc-widget-header, .fc-sat.fc-col6.fc-widget-header{
+  background-color: #7db1b1 !important;
+  color: white !important;
+  border-left: 5px solid #fff !important;
+  border-right: 5px solid #fff !important;
+  padding: 5px !important;
+}
+
+.fc-border-separate th, .fc-border-separate td {
+  border-width: 0 !important;
+}
+.fc-agenda-slots th {
+  border-width: 0 !important;
+}
+.event_submit_btn {
+  background: #64849b;
+  border: medium none;
+  border-radius: 10px;
+  color: #fff;
+  float: right;
+  font-size: 18px;
+  padding: 7px 25px;
+  text-transform: uppercase;
+  margin: 10px;
+}
+.fc-today {
+	background-color: #fff !important;
+}
+/*.fc-widget-content, .fc-widget-header {
+	padding: 6px !important;
+}
+*/
+.calendar_head {
+	font-size: 16px;
+	margin-left: 49px;
+}
+.add_display{
+	display: inline !important;
+}
+.remove_display{
+	display: none !important;
+}
+.backend_sign_in, .backend_waitlist{
+  margin-top: 16% !important;
+}
+.remove_email a {
+	color: #fff;
+}
+.submit_btnn {
+	width: 20% !important;
+}
+.fc-event-skin {
+ 	background-color: #64849b;
+}
+.fc-corner-bottom .fc-event-inner {
+ 	border-color: #3f5062;
+}
+.fc-corner-top .fc-event-inner {
+ 	border-top-width: 5px;
+}
+.fc-corner-bottom .fc-event-inner {
+ 	border-bottom-width: 5px;
+}
+.fc-event-head{
+	position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  text-align: center;
+}
+/*.fc-event-content .closon {
+	display: none;
+	right: 5px;
+	top: 5px;
+	color: #fff;
+}
+
+.fc-event-content:hover .closon {
+	margin-left: 20px !important;
+	cursor: pointer !important;
+	color: #fff !important;
+	display: none !important;
+}*/
+
+.select_contact_type {
+	float: left !important;
+  	width: 25% !important;
+  	position: relative;
+  	margin-right: 3%;
+}
+#personal_details ul li .contact_type{
+	width: 86%;
+	margin-right: 0 !important;
+}
+#personal_details ul li span.fa{
+	font-size: 17px;
+	position: absolute;
+	top: 11px;
+	color: #808080;
+	float: right;
+	right: 0;
+}
+#personal_details ul li span.fa.active{
+	font-size: 17px;
+	position: relative;
+	top: 11px;
+	color: #a0cecb;
+	cursor: pointer;
+}
+.multi-field-wrapper{
+	float: right !important;
+  	width: 53% !important;
+}
+.multi-field-wrapper.other {
+	width: 72% !important; 
+}
+.country_code {
+	float: left !important;
+  width: 16% !important;
+}
+#subscription_error {
+ color: red;
+}
+.subscription_field {
+	text-align: center;
+}
+.alert-success {
+  background-color: #fff;
+  border-color: #fff;
+  color: gray;
+}
+
+.account_btn{
+	float: right !important;
+	margin-top: 0 !important;
+}
+
+#add_more_alternate_email .backend_sign_in {
+	max-width: 450px;
+}
+
+#add_more_alternate_email .sync {
+	padding: 30px 0;
+	max-width: 380px;
+	margin: 0 auto
+}
+
+#add_more_alternate_email .account_btn {
+	border-radius: 0;
+	padding: 7px 10px;
+	background: #7eb1b2;
+	color: #fff;
+	text-transform: uppercase;
+}
+
+#add_more_alternate_email .account_btn:hover {
+	color: #fff;
+}
+
+#add_more_alternate_email .google_account {
+	margin-right: 15px;
+}
+
+#add_more_alternate_email .office_365_account {
+	width: 190px;
+	margin-right: 0;
+}
+
+@media only screen and (max-width: 550px) {
+
+	#add_more_alternate_email .sync {
+		padding: 30px 0;
+		max-width: 360px;
+		margin: 0 auto
+	}
+	#add_more_alternate_email .account_btn {
+		font-size: 11px;
+	}
+
+	#add_more_alternate_email .google_account {
+		width: 162px;
+		margin-right: 20px;
+	}
+
+	#add_more_alternate_email .office_365_account  {
+		width: 176px;
+	}
+	.submit_btnn{
+		width: 40% !important;
+	}
+}
+
+@media only screen and (max-width: 450px) {
+	#add_more_alternate_email .google_account {
+		width: 100%;
+		font-size: 10px;
+	}
+
+	#add_more_alternate_email .office_365_account  {
+		width: 100%;
+		margin-top: 15px;
+	}
+	#add_more_alternate_email .account_btn {
+		width: 89%;
+		text-align: center;
+	}
+}
+@media only screen and (max-width: 400px) {
+	#add_more_alternate_email .account_btn{
+		width: 86%;																																																																																																	
+	}
+}
+@media only screen and (max-width: 320px) {
+	#add_more_alternate_email .account_btn{
+		width: 83%;																																																																																																	
+	}
+}
+
+.loader {
+  border: 8px solid #f3f3f3; /* Light grey */
+  border-top: 8px solid #3498db; /* Blue */
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  animation: spin 2s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+#country {
+	background-color: white;
+}
+
+#team_details .teamdetails_form {
+	overflow: hidden;
+}
+
+#team_details .teamdetails_form ul {
+	width: 45%;
+	margin-right: 10%;
+}
+
+#team_details .teamdetails_form ul:nth-child(even) {
+	float: right;
+	margin-right: 0;
+}
+
+#team_details .teamdetails_form ul li {
+	float: left;
+}
+
+#team_details .teamdetails_form ul li .account_details  {
+	margin: 0 0 10px;
+}
+
+
+#team_details .default_team {
+	clear: both;
+	margin: 30px 0;
+	overflow: hidden;
+}
+
+#team_details .default_team h3 {
+	font-weight: 400;
+}
+
+#team_details .teamdetails_form .submit_btn {
+	margin-right: 0;
+}
+
+#team_details .make_role .team_role:hover {
+	color: #a0cecb;
+}
+
+#show_team_email {
+	clear: both;
+	overflow: hidden;
+}
+
+#show_team_email p {
+	margin: 10px 0 0;
+}
+.make_role {
+	cursor: pointer;
+}
+.team_email_field {
+	width: 100% !important;
+}
+#generic_error_message {
+	text-align: center;
+	color: #cc0000;
+	height: 20px;
+}
+
+
+@media only screen and (min-width: 1200px) {
+	#dashboard_container .dashboard_menu li h3 {
+		float: right;
+		margin-right: 12%;
+	}
+}
+
+@media only screen and (min-width: 440px) and (max-width: 767px) {
+	#dashboard_container .col-xs-12 .dashboard_menu li {
+		width: 49%;
+		float: left;
+		margin-left: 0.6%;
+	}
+
+	#dashboard_container .col-xs-12 .dashboard_menu li:last-child {
+		width: 98.6%;
+	}
+}
+
+.ajax_loader_icon {
+	text-align: center;
+	margin: 20px auto 0;
+	display: none;
+	transition: all 1s ease;
+}

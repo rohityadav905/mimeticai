@@ -1,0 +1,102 @@
+<script type="text/javascript">
+  $(document).ready(function() {
+    var event_start_time = []
+    var event_end_time = []
+    var calendar = $('#calendar').fullCalendar({
+      defaultView: 'agendaWeek',
+      // allDaySlot: false,
+      firstHour: 7,
+      minTime: 0,
+      maxTime: 24,
+      selectable: true,
+      slotMinutes: 30,
+      editable: false,
+      // axisFormat: 'h:mmtt{ - h:mm}',
+      columnFormat: {
+        week: 'ddd'
+      },
+      timeFormat: 'h:mmtt{-h:mmtt }',
+      // append the close button with time 
+      eventRender: function(event, element) {
+        element.append( "<span class='closon'>X</span>" );
+        element.find(".closon").click(function() {
+          $.ajax({
+            type: "delete",
+            url: "/events/" + event.id 
+          });
+          
+          start_time = $.fullCalendar.formatDate(event._start,'ddd, MMM d, h:mm tt');
+          end_time = $.fullCalendar.formatDate(event._end,'ddd, MMM d, h:mm tt');
+
+          start_val = $('#event_form #event_params_start_time').val();
+          end_val = $('#event_form #event_params_end_time').val();
+
+          $('#event_form #event_params_start_time').val( start_val.replace(start_time + '&', ''));
+          $('#event_form #event_params_end_time').val(end_val.replace(end_time + '&', ''));
+          $('#calendar').fullCalendar('removeEvents',event._id);
+        });
+        // $('.fc-event-bg').append( "<span class='closon'>X</span>" );
+      },
+      // showing the database calendar value
+      events: <%= raw @events.to_json %>,
+      // select function for show the start, end and allDay
+      select: function(start, end, allDay) 
+      {
+        calendar.fullCalendar('renderEvent',
+          {
+            title: "",
+            start: start,
+            end: end,
+            allDay: allDay
+          },
+          true
+        );
+        // fetch start and end time
+        start_time = $.fullCalendar.formatDate(start,'ddd, MMM d, h:mm tt');
+        end_time = $.fullCalendar.formatDate(end,'ddd, MMM d, h:mm tt');
+        // get the start time and end time value in array
+        event_start_time.push(start_time + '&')
+        // combine the data from &
+        event_end_time.push(end_time + '&')
+        // assign the array values in hidden field of form for
+        $('#event_form #event_params_start_time').val(event_start_time);
+        $('#event_form #event_params_end_time').val(event_end_time);
+      }
+      // eventClick: function(event) {
+      //   // only called if editable is false (?)
+      //   $(".closon").click(function() {
+      //     // delete the event
+      //     $.ajax({
+      //       type: "delete",
+      //       url: "/events/" + event.id 
+      //     });
+      //     $('#calendar').fullCalendar('removeEvents',event.id);
+      //   });
+      // }
+    });
+  });
+
+  // creating events using ajax
+  // select: function(start, end, allDay) {
+  //     var title = (' ');
+  //     if (title) {
+  //       $.ajax({
+  //         type: "POST",
+  //         url: "/events/",
+  //         data: { event_params: { start_time: start, end_time: end, allDay: allDay } },
+  //         success: function(resp){ 
+  //           calendar.fullCalendar('renderEvent',
+  //           {
+  //             title: title,
+  //             start: start,
+  //             end: end,
+  //             allDay: allDay
+  //           },
+  //           true
+  //           );
+  //         }
+  //         })
+  //     }
+  //     calendar.fullCalendar('unselect');
+  //   }
+  </script>

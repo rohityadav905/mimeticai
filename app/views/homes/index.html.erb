@@ -1,0 +1,182 @@
+<% if session[:user_agree] == "agree_user" %>
+<%= render "homes/agree_auth_confirm" %>
+<% session[:user_agree] = ""%>
+<% end %>
+<div id="mi_ai_index">
+  <div class="container-fluid section introduction_container">
+    <div class="text-center header_video_container">
+      <div class="header_content">
+        <div class="fullimage_container_wrapper_content">
+          <h1>Hi I 'm evie</h1>
+          <p class="static-content">I'm a personal assistant that schedules your meetings.<br> Powered by Artificial Intelligence</p>
+          <p>End the email clutter - sign up for a free trial:</p>
+          <%= render "users/registrations/sign_up" %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="carousel_container" class="container-fluid section section_one">
+      <div class="contentcontainer_one">
+        <div class="fullimage_container" id="spreadbreak_one">
+          <div class="contentdetail_wrapper">
+            <div class="contentdetail_wrapper_content">
+              <div class="sidebar">
+                <ul>
+                  <li class="business active">business</li>
+                  <li class="timezone">timezones</</li>
+                  <li class="calendar">calendar insert</</li>
+                  <li class="recruitment">recruitment</</li>
+                  <li>Use Evie to manage meetings wih your clients</li>
+                </ul>
+              </div>
+              <div class="sidebar-content">
+                <div id="main" role="main">
+                  <section class="slider">
+                    <div id="myCarousel" class="flexslider carousel active">
+                      <ul class="slides">
+                        <li>
+                          <img src="/assets/carousel/carousel-image-1.jpg" />
+                        </li>
+                        <li>
+                          <img src="/assets/carousel/carousel-image-2.jpg" />
+                        </li>
+                        <li>
+                          <img src="/assets/carousel/carousel-image-3.jpg" />
+                        </li
+>                       <li>
+                          <img src="/assets/carousel/carousel-image-1.jpg" />
+                        </li>
+                        <li>
+                          <img src="/assets/carousel/carousel-image-2.jpg" />
+                        </li>
+                        <li>
+                          <img src="/assets/carousel/carousel-image-3.jpg" />
+                        </li>
+                      </ul>
+                    </div>
+                    <div id="myCarousel2" class="flexslider2 carousel">
+                      <ul class="slides">
+                        <li>
+                          <img src="/assets/carousel/carousel-image-3.jpg" />
+                        </li>
+                        <li>
+                          <img src="/assets/carousel/carousel-image-2.jpg" />
+                        </li>
+                        <li>
+                          <img src="/assets/carousel/carousel-image-1.jpg" />
+                        </li
+>                       <li>
+                          <img src="/assets/carousel/carousel-image-2.jpg" />
+                        </li>
+                        <li>
+                          <img src="/assets/carousel/carousel-image-3.jpg" />
+                        </li>
+                        <li>
+                          <img src="/assets/carousel/carousel-image-1.jpg" />
+                        </li>
+                      </ul>
+                    </div>
+                    <div id="myCarousel3" class="flexslider3 carousel">
+                      <ul class="slides">
+                        <li>
+                          <img src="/assets/carousel/carousel-image-1.jpg" />
+                        </li>
+                        <li>
+                          <img src="/assets/carousel/carousel-image-2.jpg" />
+                        </li>
+                        <li>
+                          <img src="/assets/carousel/carousel-image-3.jpg" />
+                        </li
+>                       <li>
+                          <img src="/assets/carousel/carousel-image-2.jpg" />
+                        </li>
+                        <li>
+                          <img src="/assets/carousel/carousel-image-1.jpg" />
+                        </li>
+                        <li>
+                          <img src="/assets/carousel/carousel-image-2.jpg" />
+                        </li>
+                      </ul>
+                    </div>
+                    <div id="myCarousel4" class="flexslider4 carousel">
+                      <ul class="slides">
+                        <li>
+                          <img src="/assets/carousel/carousel-image-3.jpg" />
+                        </li>
+                        <li>
+                          <img src="/assets/carousel/carousel-image-2.jpg" />
+                        </li>
+                        <li>
+                          <img src="/assets/carousel/carousel-image-1.jpg" />
+                        </li
+>                       <li>
+                          <img src="/assets/carousel/carousel-image-2.jpg" />
+                        </li>
+                        <li>
+                          <img src="/assets/carousel/carousel-image-3.jpg" />
+                        </li>
+                        <li>
+                          <img src="/assets/carousel/carousel-image-1.jpg" />
+                        </li>
+                      </ul>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>  
+  <div id="how_will_change_life">
+    <div class="text-center content">
+      <div class="container-fluid section section_two">
+        <div class="contentcontainer_two">
+          <div class="fullimage_container" id="spreadbreak_two">
+            <div class="contentdetail_wrapper">
+              <div class="fullimage_container_wrapper">
+                <h1 class="text-center">how i will change your life</h1>
+                <div class="howitworks-content">
+                  <ul>
+                    <li>
+                      <h3>Fire & forgot</h3>
+                      <p>Let me manage your calendar and I'll schedule all your meetings with ease. Just cc me on an email and I'll take it from there. I will also do all the follow ups - in a polite manner of course.</p>
+                    </li>
+                    <li>
+                      <h3>Be yourself</h3>
+                      <p>You and the other invitees  can talk to me like a real person - just write me emails. Don't worry about any special commands or complex codes.</p>
+                    </li>
+                    <li>
+                      <h3>Do bigger</h3>
+                      <p>With me manging your calendar, you'll cut down on email clutter. Which means more time to do the work that you find meaningful and fulfilling.</p>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="sign_up">
+    <div class="text-center content">
+      <div class="content_banner backend_sign_up"  id="sign_up">
+        <h2>Sign Up Now</h2>
+        <p>Let's team up for 30 days and see how well we work together. It's completely free. I don't need your credit card just your email will do...</p>
+        <%= render "users/registrations/new" %>
+      </div>
+    </div>
+  </div>  
+</div>
+<script defer src="js/jquery.flexslider.js"></script>
+
+<%= render 'homes/agree_auth' %>
+<% if session[:user] == "wishlist" %>
+  <%= render 'homes/wishlist' %>
+  <% session[:user] = ""%>
+<%end %>
+<% if User.where(email: resource.email)[0].present? %>
+  <%= render 'homes/already_exist' %>
+<% end %>
+<%= render 'homes/home_js'%>

@@ -1,0 +1,18 @@
+<div class="modal fade" tabindex="-1" role="dialog" id="add_more_alternate_email">
+  <div class="modal-body">
+    <div class="backend_sign_in">
+      <span class="close fa fa-close" alt="close" data-dismiss="modal"></span>
+      <div class="sync">
+        <h3>Select an Account:</h3>
+        <div class="google_account">
+          <%= link_to "Google Account", user_google_oauth2_omniauth_authorize_path, method: "get",  class: "account_btn" %>
+        </div>
+        <div class="office_365_account">
+          <%= link_to "Office 365 Account", get_login_url, class: "account_btn" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%= render 'user_details/user_details_js' %>
+

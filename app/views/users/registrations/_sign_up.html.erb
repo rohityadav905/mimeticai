@@ -1,0 +1,11 @@
+<%= form_for(resource, as: resource_name, url: registration_path(resource_name), :html => { :class => "signin_form" }) do |f| %>
+	<input type="hidden" name="plan-name" value="Personal">
+	<div class="form_error">
+		<p class="ui-no_margin">
+			<%= f.email_field :email, class: "inputbox text-center", placeholder: "E-mail@company.com", required: "" %>
+	    <%= f.hidden_field :password, autocomplete: "off", :value => "12345678" %>
+	    <%= f.hidden_field :password_confirmation, autocomplete: "off", :value => "12345678" %>
+	    <%= f.button "" %>
+	  </p>
+  </div>
+<% end %>

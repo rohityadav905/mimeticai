@@ -1,0 +1,52 @@
+<nav class="navbar navbar-inverse">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+        <span class="wt-burger">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </span>
+      </button>
+      <a class="navbar-brand" method="get" href=<%= root_path %> ><img src="/assets/logo.png" /></a>
+    </div>
+    <div class="collapse navbar-collapse" id="myNavbar">
+      <ul class="nav navbar-nav navbar-right">
+        <li><%= link_to "How it works", how_it_works_path, title: "How it works", method: "get" %></li>
+        <li><%= link_to "about", about_path, title: "About", method: "get" %></li>
+        <li><%= link_to "pricing", pricing_path, title: "Pricing", method: "get" %></li>
+        <li><%= link_to "support", support_path, title: "Support", method: "get" %></li>
+        <li><%= link_to "say hello", say_hello_path, title: "Say Hello", method: "get" %></li>
+        <% if !user_signed_in? %>
+        <li><%= link_to "sign up", new_user_registration_path, title: "Sign Up", method: "get" %></li>
+        <% end %>
+        <li class="login dropdown">
+          <a href="#" title="Login" class="dropdown-toggle" data-toggle="dropdown"><img src="/assets/signin-icon.png" alt="Login" /></a>
+          <% if !user_signed_in? %>
+            <div class="hero_content shero_content_compact text-left dropdown-menu">
+              <p class="toparrow fa fa-chevron-up"></p>
+              <h5>Log In</h5>
+              <span class="google_sign_in">
+                <%= link_to "Google Account", user_google_oauth2_omniauth_authorize_path %>
+              </span>
+              <span class="office_sign_in">
+                <%= link_to "Office 365 Account", get_login_url %>
+              </span>
+            </div>
+          <% else %>
+            <div class="hero_content shero_content_compact text-left dropdown-menu">
+              <p class="toparrow fa fa-chevron-up"></p>
+              <h5><%= current_user.email %></h5>
+              <span class="my_account">
+                <%= link_to "My Account", dashboards_path, method: "get" %>
+              </span>
+              <span class="sign_out">
+                <%= link_to "Sign Out", destroy_user_session_path, :method => :delete %>
+              </span>
+            </div>
+          <% end %>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

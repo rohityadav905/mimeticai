@@ -1,0 +1,47 @@
+<script type="text/javascript">
+	$(".payment_plans").click(function(event) {
+		$('.payment_plans').removeClass('selected');
+		$('.action_btn').html('Choose');
+		$(this).addClass('selected');
+		if(!$(this).find('input').prop('checked')) {
+			$(this).find('input').prop('checked', 'checked');
+		}
+		$(this).find('.action_btn').html('Selected');
+	});
+	
+  $('.cc-number').payment('formatCardNumber');
+  $('.cc-exp').payment('formatCardExpiry');
+  $('.cc-cvc').payment('formatCardCVC');
+  $('#postal_code').payment('formatCardNumber');
+	
+	$.fn.toggleInputError = function(erred) {
+    this.parents('.billing_details_form').toggleClass('has-error', erred);
+    return this;
+  };
+	
+	var cardType = $.payment.cardType($('.cc-number').val());
+	$('.cc-number').on('blur', function(){
+		$('.cc-number').toggleInputError(!$.payment.validateCardNumber($('.cc-number').val()));
+		cardType = $.payment.cardType($('.cc-number').val());
+	
+		for(var i=0; i < $('.cc-brand').find('input').length; i++) {
+			if($('.cc-brand').find('input').eq(i).val() == cardType) {
+				$('.cc-brand').find('input').eq(i).attr("checked", "checked");
+			}
+		}
+	});
+	
+	$('.cc-cvc').on('blur', function(){
+		$('.cc-cvc').toggleInputError(!$.payment.validateCardCVC($('.cc-cvc').val(), cardType));
+	});
+	
+	$('.cc-exp-mm').on('change', function(){
+		$('.cc-exp-mm').toggleInputError(!$.payment.validateCardExpiry($('.cc-exp-mm').payment('cardExpiryVal')));
+	});
+	
+	$('.cc-exp-yyyy').on('change', function(){
+		var mmYYYY = $.payment.cardExpiryVal($('.cc-exp-mm').val() + ' / ' + $('.cc-exp-yyyy').val());
+		$('.cc-exp-yyyy').toggleInputError(!$.payment.validateCardExpiry(mmYYYY.month, mmYYYY.year));
+	});
+
+</script>

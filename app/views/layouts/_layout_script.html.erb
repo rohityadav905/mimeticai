@@ -1,0 +1,42 @@
+<script type="text/javascript">
+  $(document).ready(function() {
+
+    $("button.navbar-toggle").click(function(){
+      $("button.navbar-toggle").addClass("nav-open");
+    });
+
+    $('.carousel').carousel('pause');
+
+    $("li.business").click(function(){
+      $("li").removeClass("active");
+      $("div.carousel").removeClass("active");
+      $("li.business").addClass("active");
+      $("div#myCarousel").addClass("active");
+      $("div#myCarousel .carousel-indicators li:first-child").addClass("active");
+    });
+
+    $("li.social").click(function(){
+      $("li").removeClass("active");
+      $("div.carousel").removeClass("active");
+      $("li.social").addClass("active");          
+      $("div#myCarousel2").addClass("active");
+      $("div#myCarousel2 .carousel-indicators li:first-child").addClass("active");
+    });
+
+    $("li.calendar").click(function(){
+      $("li").removeClass("active");
+      $("div.carousel").removeClass("active");
+      $("li.calendar").addClass("active");
+      $("div#myCarousel3").addClass("active");
+      $("div#myCarousel3 .carousel-indicators li:first-child").addClass("active");
+    });
+
+    $("li.recruitment").click(function(){
+      $("li").removeClass("active");
+      $("div.carousel").removeClass("active");
+      $("li.recruitment").addClass("active");
+      $("div#myCarousel4").addClass("active");
+      $("div#myCarousel4 .carousel-indicators li:first-child").addClass("active");
+    });
+  });
+</script>

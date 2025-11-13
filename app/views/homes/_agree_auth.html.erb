@@ -1,0 +1,30 @@
+<div class="modal fade" tabindex="-1" role="dialog" id="agree_oauth">
+  <div class="modal-body">
+    <div class="backend_sign_in">
+      <span class="close fa fa-close" alt="close" data-dismiss="modal"></span>
+      <h3><span class="fa fa-check-circle-o"></span>
+      <%= User.where(email: resource.email)[0].nil? ? "Your are in the waitlist" : "Great! we're ready to have you on board" %></h3>
+      <p class="terms_condition"><span><b>Terms & conditions</b></span>By using this Site, you agree to be bound by, and to comply with, these Terms and Conditions. If you do not agree to these Terms and Conditions, please do not use this site.</p>
+      <p class="agreed"><input class="checkbox" type="checkbox" id="terms_and_conditions" />I've <b>read and agreed</b> to the <a href="#">terms and conditions</a> of this service.</p>
+      <div class="sync">
+        <p>Connect to:</p>
+        <div class="google_account">
+          <input type="radio" name="sign_in_radio" value="Google" class="google_button" />
+          <span>Google Account</span>
+        </div>
+        <div class="office_365_account">
+          <input type="radio" name="sign_in_radio" value="Office365" class="office_365_button"/>
+          <span>Office 365 Account</span>
+        </div>
+      </div>
+      <%= button_to "Next", User.where(email: resource.email)[0].nil? ? "" :user_google_oauth2_omniauth_authorize_path, method: "get", class: "submit_btn disable google_enable remove_display", disabled: "disabled", style: "float: right;" %>
+
+      <%= button_to "Next", User.where(email: resource.email)[0].nil? ? "" : get_login_url, class: "submit_btn disable office_365_enable remove_display", disabled: "disabled", style: "float: right;" %>
+
+      <button class="submit_btn disable next_disable add_display" disabled="disabled" style="float: right;">Next</button>
+
+    </div>
+  </div>
+</div>
+<%= render 'homes/home_js' %>
+

@@ -1,0 +1,191 @@
+<div id="billing_details" class="dashboard_right_item">
+  <%= form_for :subscription, url:  "#4", :html => { class: "billing_details_form", id: "subscription_form"} do |f|%>
+    <div class="packages_plans">
+      <div id="free_plan" class="payment_plans selected">
+        <div class="plans_content">
+          <div class="price"><cite></cite><span></span></div>
+          <p class="active_users"><span>Free</span><cite>for small teams</cite></p>
+          <h4>Includes all of these features:</h4>
+          <ul>
+            <li>Search and browse 8K most recent messages</li>
+            <li>10 service integrations</li>
+            <li>Free native apps for iOS, Android, Mac & Windows Desktop</li>
+            <li>Multi-team Support</li>
+            <li>1:1 calls (beta)</li>
+          </ul>
+        </div>
+        <label class="action_btn">Selected</label>
+        <%= f.radio_button :plan_id,  1 , checked: true, id: "subscription_plan" %>
+      </div>
+      <div id="basic_plan" class="payment_plans">
+        <div class="plans_content">
+          <div class="price"><cite>$</cite><span>15</span></div>
+          <p class="active_users"><span>Individual</span><cite>per daily active user per month billed annually</cite></p>
+          <h4>Includes all of these features:</h4>
+          <ul>
+            <li>Search and browse 8K most recent messages</li>
+            <li>10 service integrations</li>
+            <li>Free native apps for iOS, Android, Mac & Windows Desktop</li>
+            <li>Multi-team Support</li>
+            <li>1:1 calls (beta)</li>
+          </ul>
+        </div>
+        <label class="action_btn">Choose</label>
+        <%= f.radio_button :plan_id, 2, id: "subscription_plan" %>
+      </div>
+      <div id="deluxe_plan" class="payment_plans">
+        <div class="plans_content">
+          <div class="price"><cite>$</cite><span>50</span></div>
+          <p class="active_users"><span>SMEs</span><cite>per daily active user per month billed annually</cite></p>
+          <h4>Includes all of these features:</h4>
+          <ul>
+            <li>Search and browse 8K most recent messages</li>
+            <li>10 service integrations</li>
+            <li>Free native apps for iOS, Android, Mac & Windows Desktop</li>
+            <li>Multi-team Support</li>
+            <li>1:1 calls (beta)</li>
+          </ul>
+        </div>
+        <label class="action_btn">Choose</label>
+        <%= f.radio_button :plan_id, 3, id: "subscription_plan" %>
+      </div>
+      <div id="luxury_plan" class="payment_plans">
+        <div class="plans_content">
+          <div class="price"><cite></cite><span></span></div>
+          <p class="active_users"><span>Coming Soon</span><cite>per daily active user per month billed annually</cite></p>
+          <h4>Includes all of these features:</h4>
+          <ul>
+            <li>Search and browse 8K most recent messages</li>
+            <li>10 service integrations</li>
+            <li>Free native apps for iOS, Android, Mac & Windows Desktop</li>
+            <li>Multi-team Support</li>
+            <li>1:1 calls (beta)</li>
+          </ul>
+        </div>
+        <label class="action_btn">Choose</label>
+        <%= f.radio_button :plan_id, 4, id: "subscription_plan" %>
+      </div>
+    </div>
+    <div class="subscription_field">
+      <span id="subscription_error"><% if @msg.present? %><%= @msg%><% end %></span>
+    </div>
+    <div class="loader"></div>
+    <ul class="cc-details">
+      <li>
+        <%= f.text_field :cardholdername, placeholder: "Cardholder's name", id: "subscription_cardhname" %>
+      </li>
+      <li>
+        <div id="card_number_cvv">
+          <%= f.text_field :cardnumber, class: "cc-number", placeholder: "Card number", size: "20", id: "subscription_ccnumber"%>
+          <%= f.password_field :cvv, class: "cc-cvc", placeholder: "CVV", size: "4", id: "subscription_cccvc" %>
+        </div>
+      </li>
+      <li>
+      
+        <div id="card_expiration_month_year">
+          <div id="expiration_month">
+            <%= select_tag "month", options_for_select((1..12).map {|m| [Date::MONTHNAMES[m], format('%02d', m)]}), :include_blank => "Expiration month", class: "cc-exp-mm" %>
+            <%#= select_month(Date.today, {prompt: 'Expiration month'}, { :class => 'cc-exp-mm', required: true }) %>
+            <cite class="chevron-down"></cite>
+          </div>
+          <div id="expiration_year">
+            <%= select_tag "year", options_for_select((Date.today.year..(Date.today.year + 7)).map {|m| [m, m % 100]}), :include_blank => "Expiration year", class: "cc-exp-yyyy" %>
+            <%#= select_year(Date.today, prompt: 'Expiration year', :start_year => Date.today.year, :end_year => 7.year.from_now.year, html_options: {class: "cc-exp-mm"}) %>
+            <cite class="chevron-down"></cite>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <ul>
+      <li>
+        <div id="locationField">
+          <%= f.text_field :billingaddress, class: "billing_address", placeholder: "Billing Address", onFocus: "geolocate()", id: "autocomplete" %>
+        </div>
+        <a href="javascript:void(0);" class="help_icon" data-toggle="tooltip" data-placement="top" title="Please select billing address"></a>
+      </li>
+      <li>
+        <div id="biller_city_zipcode">
+          <div id="biller_city">
+            <%= f.hidden_field :street_number, id: "street_number" %>
+            <%= f.hidden_field :route, id: "route" %>
+            <%= f.text_field :billercity, id: "locality", class: "billing_address", placeholder: "City" %>
+            <%= f.hidden_field :administrative_area_level_1, id: "administrative_area_level_1" %>
+            <cite class="chevron-down"></cite>
+          </div>
+          <%= f.text_field :billerzipcode, placeholder: "Zipcode", id: "postal_code" %>
+          <%= f.hidden_field :country, id: "country" %>
+        </div>
+      </li>
+      <li>
+        <input type="text" name="paymentmethod" placeholder="Payment method" readonly="readonly" />
+        <div id="payment_type" class="cc-brand">
+          <span class="visa">
+            <input type="radio" name="payment_type_radio" value="visa" />
+          </span>
+          <span class="master_card">
+            <input type="radio" name="payment_type_radio" value="mastercard" />
+          </span>
+          <span class="american_express">
+            <input type="radio" name="payment_type_radio" value="amex" />
+          </span>
+        </div>
+      </li>
+    </ul>
+    <div class="btn">
+      <%= f.submit "Next", class: "submit_btn next_subscription" %>
+      <%= f.submit "Confirm", class: "submit_btn confirm_subscription" %>
+    </div>
+  <% end %>
+</div>
+<%= render 'subscriptions/subscription_js' %>
+<%= render 'user_details/auto_address_js' %>
+
+<script type="text/javascript">
+  $(document).ready(function() {
+    $(".confirm_subscription").hide();
+    $('.loader').hide();
+    $('#subscription_form').submit(function() {
+      if ($('#subscription_plan').val()=="") {
+        document.getElementById("subscription_error").innerHTML = "You must enter a plan*";
+        return false;
+      } else if ($("#subscription_cardhname").val()=="") {
+        document.getElementById("subscription_error").innerHTML = "You must enter a card holder name*";
+        return false;
+      }
+      else if ($("#subscription_ccnumber").val()==""){
+        document.getElementById("subscription_error").innerHTML = "You must enter a card number*";
+        return false;
+      }
+      else if($("#subscription_cccvc").val()==""){
+        document.getElementById("subscription_error").innerHTML = "You must enter a cvc*";
+        return false;
+      }
+      else if($("#month").val()==""){
+        document.getElementById("subscription_error").innerHTML = "You must select a month*";
+        return false;
+      }
+      else if($('#year').val()==""){
+        document.getElementById("subscription_error").innerHTML = "You must select a year*";
+        return false;
+      }
+      else if($('#autocomplete').val()=="") {
+        document.getElementById("subscription_error").innerHTML = "You must enter a billing address*";
+        return false;
+      }
+      else if($('#locality').val()==""){
+        document.getElementById("subscription_error").innerHTML = "You must enter a billing city*";
+        return false;
+      }
+      else if($('#postal_code').val()=="") {
+        document.getElementById("subscription_error").innerHTML = "You must enter a postal code*";
+        return false;
+      }
+      else{
+        $(".confirm_subscription").show();
+        $(".next_subscription").hide();
+        document.getElementById("subscription_error").innerHTML = "";
+        return false;
+      }
+    });
+  });
+</script>

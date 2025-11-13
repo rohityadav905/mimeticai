@@ -1,0 +1,15 @@
+<% current_user.contacts.each do |contact|%>
+  <div class="account_details">
+    <span class="email" title="<%= contact.contact_name %>">
+      <%= contact.calling_code.present? ? contact.calling_code : '' %>
+      <%= contact.contact_name %>
+    </span>
+    <span class="action_type">
+      <%= link_to 'Remove', destroy_contact_user_details_path(id: contact.id),
+      method: :delete, remote: true %>
+    </span>
+    <span class="email_type" title="<%= contact.contact_name %>">
+      <%= contact.contact_type.name %>
+    </span>
+  </div>
+<% end %>

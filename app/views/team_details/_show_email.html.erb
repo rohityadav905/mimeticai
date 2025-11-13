@@ -1,0 +1,12 @@
+<% current_user.team_emails.each do |email|%>
+  <div class="account_details">
+    <span class="email" title="<%= email.email %>">
+      <%= email.email %>
+    </span>
+    <span class="action_type">
+      <%= link_to 'Remove', destroy_email_team_details_path(id: email.id),
+      method: :delete, remote: true %>
+    </span>
+    <span class="email_type"><%= email.role.split("Make ").last %></span>
+  </div>
+<% end %>

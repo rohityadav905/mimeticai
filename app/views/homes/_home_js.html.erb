@@ -1,0 +1,90 @@
+<script type="text/javascript">
+  //  agree auth page js
+  $(".google_button").click(function(){
+    $(".google_enable").removeClass('remove_display').addClass('add_display');
+    $(".office_365_enable").removeClass('add_display').addClass('remove_display');
+    $(".next_disable").removeClass('add_display').addClass('remove_display');
+  });
+
+  $(".office_365_button").click(function(){
+    $(".office_365_enable").removeClass('remove_display').addClass('add_display');
+    $(".google_enable").removeClass('add_display').addClass('remove_display');
+    $(".next_disable").removeClass('add_display').addClass('remove_display');
+  });
+
+  // user registration page js
+  $(".agree_email").click(function() {
+    $('#agree_oauth').modal('show');
+    $("#wishlist_modal").modal('hide');
+  });
+  $("#wishlist_modal").modal('show');
+  $("#email_already_exist").modal('show');
+
+  $('#agree_oauth_confirm').modal('show');
+
+  /*    Carousel slider code    */
+    $(window).load(function(){
+      flexslider('flexslider');
+    });
+
+    function flexslider(demo) {
+      $('.'+demo).flexslider({
+        animation: "slide",
+        animationLoop: false,
+        itemWidth: 221,
+        itemMargin: 20,
+        pausePlay: false,
+        start: function(slider){
+          $('body').removeClass('loading');
+          if( /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ) 
+          {
+            //$('.' + demo + ' ul.slides').css('margin-left','50px');      
+          }   
+        },
+        before: function(slider){
+          if( /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ) {
+                $('.' + demo + ' ul.slides').css('margin-left','50px');     
+              }
+        },
+        end: function(slider){
+          if( /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ) {
+                $('.' + demo + ' ul.slides').css('margin-left','-50px');      
+              }
+        }
+      });
+      
+    }
+
+  $('#carousel_container .sidebar li').click(function(){
+   var flag = $(this).attr('class');
+   
+     if(flag == 'business'){
+      $("#carousel_container .sidebar li").removeClass("active");
+      $("li.business").addClass("active");
+      $("div#myCarousel").addClass("active");
+      $("div.carousel").removeClass("active");
+      flexslider('flexslider');
+    }
+    else if(flag == 'timezone'){
+      $("#carousel_container .sidebar li").removeClass("active");
+      $("div.carousel").removeClass("active");
+      $("li.timezone").addClass("active");      
+      $("div#myCarousel2").addClass("active");
+      flexslider('flexslider2');
+    }
+    else if(flag == 'calendar'){
+      $("#carousel_container .sidebar li").removeClass("active");
+      $("div.carousel").removeClass("active");
+      $("li.calendar").addClass("active");
+      $("div#myCarousel3").addClass("active");
+      flexslider('flexslider3');
+    }
+    else if(flag == 'recruitment'){
+      $("#carousel_container .sidebar li").removeClass("active");
+      $("div.carousel").removeClass("active");
+      $("li.recruitment").addClass("active");
+      $("div#myCarousel4").addClass("active");
+      flexslider('flexslider4');
+    }
+  });
+</script>

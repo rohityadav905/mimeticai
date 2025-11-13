@@ -1,0 +1,134 @@
+<section>
+	<div id="mi_ai_pricing">
+		<div id="pricing_package">
+			<div class="content">
+				<div class="content_banner">
+					<h2 class="text-center">Pricing Packages</h2>
+					<div class="row">
+						<div class="col-sm-4">
+							<ul class="packages">
+								<li>
+									<div class="price"><cite>$</cite><span>0</span></div>
+									<p class="active_users"><span>free</span><cite>for small teams or unlimited evaluation<cite></p>
+									<div class="includes">includes all of these great features:</div>
+									<ul>
+										<li>Search and browse 10k most recent messages</li>
+										<li>10 Service integrations</li>
+										<li>Free native apps for IOS, Android, Mac & Windows Desktop</li>
+										<li>Multi-team Support</li>
+										<li>1:1 call (beta)</li>
+									</ul> 
+								</li>
+								<li>
+									<button id="pricing_personal" class="submit_btn">
+										<%= link_to "sign up", new_user_registration_path, title: "Sign Up Now", method: "get" %>
+									</button>
+								</li>
+							</ul>
+						</div>
+						<div class="col-sm-4">
+							<ul class="packages">
+								<li>
+									<div class="price"><cite>$</cite><span>15</span></div>
+									<p class="active_users"><span>individual</span><cite>per daily active user per month billed annually<cite></p>
+									<div class="includes">includes everything in trial, and:</div>
+									<ul>
+										<li>Searchable archive with unlimited messages</li>
+										<li>Unlimited service integrations</li>
+										<li>Custom retention policies</li>
+										<li>Guest access</li>
+										<li>Priority Support</li>
+										<li>Google Authentication (OAuth)/Google Apps for Domains sing-on</li>
+										<li>Configurable email ingestion service</li>
+										<li>Mandatory two-factor authentication</li>
+										<li>User Groups</li>
+										<li>Groups calls (beta)</li>
+									</ul>
+								</li>
+								<li>
+									<button id="pricing_individual" class="submit_btn">
+										<%= link_to "sign up", new_user_registration_path, title: "Sign Up Now", method: "get" %>
+									</button>
+								</li>
+							</ul>
+						</div>
+						<div class="col-sm-4">
+							<ul class="packages">
+								<li>
+									<div class="price"><cite>$</cite><span>50</span></div>
+									<p class="active_users"><span>SMEs</span><cite>for small teams or unlimited evaluation<cite></p>
+									<div class="includes">includes everything in individual, and:</div>
+									<ul>
+										<li>Searchable archive with unlimited messages</li>
+										<li>Unlimited service integrations</li>
+										<li>Custom retention policies</li>
+										<li>Guest access</li>
+										<li>Priority Support</li>
+										<li>Google Authentication (OAuth)/Google Apps for Domains sing-on</li>
+										<li>Configurable email ingestion service</li>
+										<li>Mandatory two-factor authentication</li>
+										<li>User Groups</li>
+										<li>Groups calls (beta)</li>
+									</ul>
+								</li>
+								<li>
+									<button id="pricing_smes" class="submit_btn">
+										<%= link_to "sign up", new_user_registration_path, title: "Sign Up Now", method: "get" %>
+									</button>
+								</li>
+							</ul>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-sm-4">
+							<ul class="signup">								
+								<li>
+									<button id="pricing_personal" class="submit_btn">
+										<%= link_to "sign up", new_user_registration_path, title: "Sign Up Now", method: "get" %>
+									</button>
+								</li>
+							</ul>
+						</div>
+						<div class="col-sm-4">
+							<ul class="signup">
+								<li>
+									<button id="pricing_individual" class="submit_btn">
+										<%= link_to "sign up", new_user_registration_path, title: "Sign Up Now", method: "get" %>
+									</button>
+								</li>
+							</ul>
+						</div>
+						<div class="col-sm-4">
+							<ul class="signup">								
+								<li>
+									<button id="pricing_smes" class="submit_btn">
+										<%= link_to "sign up", new_user_registration_path, title: "Sign Up Now", method: "get" %>
+									</button>
+								</li>
+							</ul>
+						</div>
+					</div>   
+				</div>
+			</div>
+		</div>
+
+		<div id="sign_up">
+			<div class="text-center content">
+				<div class="content_banner backend_sign_up" id="sign_up">
+					<h2>Sign Up Now</h2>
+					<p>Let's team up for 30 days and see how well we work together. It's completely free. I don't need your credit card just your email will do...</p>
+					<%= render "users/registrations/new" %>
+				</div>
+			</div>
+		</div>		
+	</div>
+</section>
+<%= render 'homes/agree_auth' %>
+<% if session[:user] == "wishlist" %>
+  <%= render 'homes/wishlist' %>
+  <% session[:user] = ""%>
+<%end %>
+<% if User.where(email: resource.email)[0].present? %>
+  <%= render 'homes/already_exist' %>
+<% end %>
+<%= render 'homes/home_js'%>
